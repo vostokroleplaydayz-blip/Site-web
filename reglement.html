@@ -29,7 +29,7 @@
     --radius:        10px;
     --radius-pill:   999px;
 
-    --img-page:      url('https://images.unsplash.com/photo-1717409601005-c429ef96c3b9?crop=entropy&cs=srgb&fm=jpg&q=85&w=2000');
+    --img-page:      url('https://images.unsplash.com/photo-1651676166747-f540a90bfd3e?crop=entropy&cs=srgb&fm=jpg&q=85&w=2000');
 
     --f-display: 'Oswald', 'Arial Narrow', sans-serif;
     --f-body:    'Source Serif 4', Georgia, serif;
@@ -407,7 +407,7 @@
   /* ---------- page hero (shorter banner for sub-pages) ---------- */
   .page-hero{
     position:relative; z-index:1; overflow:hidden;
-    padding:150px 0 70px;
+    padding:150px 0 110px;
   }
   .page-hero .bg{
     position:absolute; inset:0; z-index:0;
@@ -419,7 +419,7 @@
     background:
       radial-gradient(ellipse 55% 45% at 50% 0%, rgba(224,97,31,0.16), transparent 60%),
       radial-gradient(ellipse 85% 55% at 15% 110%, rgba(75,83,32,0.30), transparent 70%),
-      linear-gradient(180deg, rgba(24,24,17,0.75) 0%, rgba(18,18,9,0.85) 60%, #0e0e0a 100%);
+      linear-gradient(180deg, rgba(24,24,17,0.75) 0%, rgba(18,18,9,0.85) 55%, var(--bg) 100%);
   }
   .page-hero .wrap{ position:relative; z-index:1; }
   .back-link{
@@ -440,7 +440,17 @@
   }
 
   /* ---------- reglement layout with table of contents ---------- */
-  .reglement-shell{ padding:70px 0 130px; }
+  .reglement-shell{ position:relative; padding:70px 0 130px; overflow:hidden; }
+  .reglement-shell .bg{
+    position:absolute; inset:0; z-index:0;
+    background-image:var(--img-page); background-size:cover; background-position:center 60%;
+    opacity:0.06;
+  }
+  .reglement-shell::before{
+    content:''; position:absolute; inset:0; z-index:0;
+    background:linear-gradient(180deg, var(--bg) 0%, transparent 15%, transparent 85%, var(--bg) 100%);
+  }
+  .reglement-shell .wrap{ position:relative; z-index:1; }
   .reglement-layout{ display:grid; grid-template-columns:280px 1fr; gap:56px; align-items:start; }
   .toc{
     position:sticky; top:96px; display:flex; flex-direction:column; gap:4px;
@@ -507,6 +517,7 @@
     <a href="index.html" class="brand"><span class="dot"></span> Vostok RP</a>
     <nav class="links" id="nav-links">
       <a href="index.html#lore" data-section="lore">Lore</a>
+      <a href="index.html#factions" data-section="factions">Factions</a>
       <a href="reglement.html" class="active">Règlement</a>
       <a href="index.html#infos" data-section="infos">Infos serveur</a>
       <a href="index.html#communaute" data-section="communaute">Communauté</a>
@@ -532,6 +543,7 @@
 
   <!-- ============ REGLEMENT CONTENT ============ -->
   <section class="reglement-shell" style="padding-top:0;">
+    <div class="bg" aria-hidden="true"></div>
     <div class="wrap">
       <div class="reglement-layout">
 
